@@ -3,10 +3,12 @@ parameters:
   paths:
     - src
     - dist-archive-command.php
+    - tests
   scanDirectories:
     - vendor/wp-cli/wp-cli/php
   scanFiles:
     - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+    - vendor/wp-cli/wp-cli-tests/tests/includes/TestCase.php
   treatPhpDocTypesAsCertain: false
   ignoreErrors:
     - identifier: missingType.parameter
