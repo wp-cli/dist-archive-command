@@ -17,8 +17,8 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 	/**
 	 * Set up test environment.
 	 */
-	public function setUp(): void {
-		parent::setUp();
+	protected function set_up() {
+		parent::set_up();
 
 		$this->temp_dir = sys_get_temp_dir() . '/distignore-test-' . uniqid();
 		mkdir( $this->temp_dir );
@@ -27,11 +27,11 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 	/**
 	 * Clean up test environment.
 	 */
-	public function tearDown(): void {
+	protected function tear_down() {
 		if ( is_dir( $this->temp_dir ) ) {
 			$this->recursiveDelete( $this->temp_dir );
 		}
-		parent::tearDown();
+		parent::tear_down();
 	}
 
 	/**
@@ -67,6 +67,7 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 
 		$files = [];
 		foreach ( $recursive_iter as $item ) {
+			$this->assertInstanceOf( SplFileInfo::class, $item );
 			$files[] = basename( $item->getPathname() );
 		}
 
@@ -92,6 +93,7 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 
 		$files = [];
 		foreach ( $recursive_iter as $item ) {
+			$this->assertInstanceOf( SplFileInfo::class, $item );
 			$relative_path = str_replace( $this->temp_dir, '', $item->getPathname() );
 			$files[]       = $relative_path;
 		}
@@ -161,6 +163,7 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 
 		$files = [];
 		foreach ( $recursive_iter as $item ) {
+			$this->assertInstanceOf( SplFileInfo::class, $item );
 			$relative_path = str_replace( $this->temp_dir, '', $item->getPathname() );
 			$files[]       = $relative_path;
 		}
@@ -188,6 +191,7 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 
 		$files = [];
 		foreach ( $recursive_iter as $item ) {
+			$this->assertInstanceOf( SplFileInfo::class, $item );
 			$relative_path = str_replace( $this->temp_dir, '', $item->getPathname() );
 			$files[]       = $relative_path;
 		}
@@ -231,6 +235,7 @@ class Distignore_Filter_Iterator_Test extends TestCase {
 
 		$files = [];
 		foreach ( $recursive_iter as $item ) {
+			$this->assertInstanceOf( SplFileInfo::class, $item );
 			$relative_path = str_replace( $this->temp_dir, '', $item->getPathname() );
 			$files[]       = $relative_path;
 		}
