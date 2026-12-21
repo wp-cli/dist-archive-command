@@ -1,5 +1,13 @@
 Feature: Generate a distribution archive of a project
 
+  Scenario: A destination named zip without a file extension is a directory
+    Given a WP install
+    And I run `mkdir sample`
+    And I run `touch sample/readme.txt`
+
+    When I run `wp dist-archive --create-target-dir sample {RUN_DIR}/zip`
+    Then the {RUN_DIR}/zip/sample.zip file should exist
+
   Scenario: Generates a ZIP archive by default
     Given a WP install
 
