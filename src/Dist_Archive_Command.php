@@ -123,7 +123,7 @@ class Dist_Archive_Command {
 			if ( ! $should_overwrite ) {
 				WP_CLI::log( 'Skipping' . PHP_EOL );
 				WP_CLI::log( 'Archive generation skipped.' );
-				exit( 0 );
+				WP_CLI::halt( 0 );
 			}
 			WP_CLI::log( "Replacing $archive_absolute_filepath" . PHP_EOL );
 		}
