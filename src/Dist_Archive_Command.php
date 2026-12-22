@@ -577,27 +577,6 @@ class Dist_Archive_Command {
 				$divisor = 1000;
 				break;
 
-			case 'tb':
-			case 'TiB':
-				$divisor = TB_IN_BYTES;
-				break;
-
-			case 'gb':
-			case 'GiB':
-				$divisor = GB_IN_BYTES;
-				break;
-
-			case 'mb':
-			case 'MiB':
-				$divisor = MB_IN_BYTES;
-				break;
-
-			case 'kb':
-			case 'KiB':
-				$divisor = KB_IN_BYTES;
-				break;
-
-			case 'b':
 			case 'B':
 			default:
 				$divisor = 1;
