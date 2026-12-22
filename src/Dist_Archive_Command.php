@@ -69,6 +69,10 @@ class Dist_Archive_Command {
 	 * ---
 	 *
 	 * @when before_wp_load
+	 *
+	 * @param array{0: string, 1?: string} $args Positional arguments.
+	 * @param array{format: string, filename-format: string, plugin-dirname?: string, create-target-dir?: bool, force?: bool} $assoc_args Associative arguments.
+	 * @return void
 	 */
 	public function __invoke( $args, $assoc_args ) {
 
@@ -109,10 +113,10 @@ class Dist_Archive_Command {
 			if ( ! $should_overwrite ) {
 				WP_CLI::warning( 'Archive file already exists' );
 				WP_CLI::log( $archive_absolute_filepath );
-				$answer      = \cli\prompt(
+				$answer           = \cli\prompt(
 					'Do you want to skip or replace it with a new archive?',
-					$default = false,
-					$marker  = ' [s/r]: '
+					false,
+					' [s/r]: '
 				);
 				$should_overwrite = 'r' === strtolower( $answer );
 			}
@@ -144,6 +148,7 @@ class Dist_Archive_Command {
 			// If the files are being zipped in place, we need the exclusion rules.
 			// whereas if they were copied for any reasons above, the rules have already been applied.
 			if ( $source_path !== $source_dir_path || empty( $file_ignore_rules ) ) {
+				/** @var string $cmd */
 				$cmd = Utils\esc_cmd( 'tar -zcvf %s %s', $archive_absolute_filepath, $archive_output_dir_name );
 			} else {
 				$tmp_dir = sys_get_temp_dir() . '/' . uniqid( $archive_file_name );
@@ -163,7 +168,8 @@ class Dist_Archive_Command {
 					trim( implode( "\n", $excludes ) )
 				);
 				$anchored_flag = ( php_uname( 's' ) === 'Linux' ) ? '--anchored ' : '';
-				$cmd           = Utils\esc_cmd( "tar {$anchored_flag}--exclude-from=%s -zcvf %s %s", $exclude_list_filepath, $archive_absolute_filepath, $archive_output_dir_name );
+				/** @var string $cmd */
+				$cmd = Utils\esc_cmd( "tar {$anchored_flag}--exclude-from=%s -zcvf %s %s", $exclude_list_filepath, $archive_absolute_filepath, $archive_output_dir_name );
 			}
 
 			WP_CLI::debug( "Running: {$cmd}", 'dist-archive' );
@@ -195,7 +201,7 @@ class Dist_Archive_Command {
 	 * extract to.
 	 *
 	 * @param non-empty-array<string> $args Source path (required), target (path or name, optional).
-	 * @param array{format:string,filename-format:string,plugin-dirname?:string,create-target-dir?:bool} $assoc_args
+	 * @param array{format: string, filename-format: string, plugin-dirname?: string, create-target-dir?: bool, force?: bool} $assoc_args
 	 *
 	 * @return string[] $source_dir_path, $destination_dir_path, $destination_archive_name, $archive_output_dir_name
 	 */
@@ -329,10 +335,12 @@ class Dist_Archive_Command {
 		}
 
 		if ( ! empty( $version ) && false !== stripos( $version, '-alpha' ) && is_dir( $source_dir_path . '/.git' ) ) {
+			/** @var string $git_cmd */
+			$git_cmd = Utils\esc_cmd( 'git -C %s log --pretty=format:%%h -n 1', $source_dir_path );
 			/**
 			 * @var WP_CLI\ProcessRun $response
 			 */
-			$response   = WP_CLI::launch( Utils\esc_cmd( 'git -C %s log --pretty=format:%%h -n 1', $source_dir_path ), false, true );
+			$response   = WP_CLI::launch( $git_cmd, false, true );
 			$maybe_hash = trim( $response->stdout );
 			if ( $maybe_hash && 7 === strlen( $maybe_hash ) && preg_match( '/^[0-9a-f]{7}$/i', $maybe_hash ) ) {
 				$version .= '-' . $maybe_hash;
@@ -354,7 +362,7 @@ class Dist_Archive_Command {
 	 */
 	private function maybe_create_directory( $destination_dir_path ) {
 		if ( ! is_dir( $destination_dir_path ) ) {
-			mkdir( $destination_dir_path, $mode = 0777, $recursive = true );
+			mkdir( $destination_dir_path, 0777, true );
 		}
 	}
 
@@ -577,27 +585,6 @@ class Dist_Archive_Command {
 				$divisor = 1000;
 				break;
 
-			case 'tb':
-			case 'TiB':
-				$divisor = TB_IN_BYTES;
-				break;
-
-			case 'gb':
-			case 'GiB':
-				$divisor = GB_IN_BYTES;
-				break;
-
-			case 'mb':
-			case 'MiB':
-				$divisor = MB_IN_BYTES;
-				break;
-
-			case 'kb':
-			case 'KiB':
-				$divisor = KB_IN_BYTES;
-				break;
-
-			case 'b':
 			case 'B':
 			default:
 				$divisor = 1;
