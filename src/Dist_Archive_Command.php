@@ -109,10 +109,10 @@ class Dist_Archive_Command {
 			if ( ! $should_overwrite ) {
 				WP_CLI::warning( 'Archive file already exists' );
 				WP_CLI::log( $archive_absolute_filepath );
-				$answer      = \cli\prompt(
+				$answer           = \cli\prompt(
 					'Do you want to skip or replace it with a new archive?',
-					$default = false,
-					$marker  = ' [s/r]: '
+					false,
+					' [s/r]: '
 				);
 				$should_overwrite = 'r' === strtolower( $answer );
 			}
@@ -354,7 +354,7 @@ class Dist_Archive_Command {
 	 */
 	private function maybe_create_directory( $destination_dir_path ) {
 		if ( ! is_dir( $destination_dir_path ) ) {
-			mkdir( $destination_dir_path, $mode = 0777, $recursive = true );
+			mkdir( $destination_dir_path, 0777, true );
 		}
 	}
 
