@@ -1,5 +1,5 @@
 parameters:
-  level: 9
+  level: 10
   paths:
     - src
     - dist-archive-command.php
@@ -11,5 +11,4 @@ parameters:
     - vendor/wp-cli/wp-cli-tests/tests/includes/TestCase.php
   treatPhpDocTypesAsCertain: false
   ignoreErrors:
-    - identifier: missingType.parameter
     - identifier: missingType.return
