@@ -215,7 +215,7 @@ class Dist_Archive_Command {
 		if ( isset( $args[1] ) ) {
 			$destination_input = $args[1];
 			// If the end of the string is a filename (file.ext), use it for the output archive filename.
-			if ( 1 === preg_match( '/(zip$|tar$|tar.gz$)/', $destination_input ) ) {
+			if ( 1 === preg_match( '/\.(?:zip|tar|tar\.gz)$/', $destination_input ) ) {
 				$archive_file_name = basename( $destination_input );
 
 				// If only the filename was supplied, use the plugin's parent directory for output, otherwise use
