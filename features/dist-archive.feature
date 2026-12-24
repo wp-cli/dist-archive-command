@@ -31,6 +31,7 @@ Feature: Generate a distribution archive of a project
     And the wp-content/plugins/hello-world/.circleci/config.yml file should not exist
     And the wp-content/plugins/hello-world/bin directory should not exist
 
+  @require-bin-tar
   Scenario: Generates a tarball archive with a flag
     Given a WP install
 
@@ -113,6 +114,7 @@ Feature: Generate a distribution archive of a project
     And STDERR should be empty
     And the {RUN_DIR}/wp-content/hello-world.0.1.0.zip file should exist
 
+  @require-bin-unzip
   Scenario: Generate a ZIP archive using version number in composer.json
     Given an empty directory
     And a foo/.distignore file:
@@ -488,6 +490,7 @@ Feature: Generate a distribution archive of a project
       Success: Created hello-world-dist.zip
       """
 
+  @require-bin-zipinfo
   Scenario: Removes existing files in the ZIP file
     Given an empty directory
     And a foo/.distignore file:
@@ -529,6 +532,7 @@ Feature: Generate a distribution archive of a project
       foo/foo.txt
       """
 
+  @require-bin-tar
   Scenario: Removes existing files in the tarball
     Given an empty directory
     And a foo/.distignore file:
