@@ -1,6 +1,7 @@
 # The "Examples" dataprovider is needed due to differences in zip and tar.
 Feature: Generate a distribution archive of a project with .distignore
 
+  @require-bin-unzip
   Scenario: Ignores backup files with a period and tilde
     Given an empty directory
     And a foo/.distignore file:
@@ -379,6 +380,7 @@ Feature: Generate a distribution archive of a project with .distignore
       Error: Broken symlink at /symlink. Target missing at
       """
 
+  @require-bin-unzip
   Scenario: Efficiently ignores directories with many files
     # Performance test: ensure ignored directories are not scanned
     # @see https://github.com/wp-cli/dist-archive-command/issues/115
